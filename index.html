@@ -1,16 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ibad khan SMIT</title>
+    <title>JavaScript Array Assignments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .assignment {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .assignment:hover {
+            transform: translateY(-5px);
+        }
+
+        .assignment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .assignment-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .assignment-title {
+            font-size: 1.4em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .output-section {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .output-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .output-content {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .code-preview {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .code-preview code {
+            color: #e06c75;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+    </style>
 </head>
-
 <body>
+    <div class="container">
+        <h1>📊 JavaScript Array Assignments</h1>
+
+        <!-- Assignment 1 -->
+        <div class="assignment">
+            <div class="assignment-header">
+                <div class="assignment-number">1</div>
+                <div class="assignment-title">Count Even Numbers in Array</div>
+            </div>
+            <div class="code-preview">
+                Array: <code>[1, 2, 6, 8, 10, 11, 20, 21]</code>
+            </div>
+            <div class="output-section">
+                <div class="output-label">Output:</div>
+                <div class="output-content" id="output1"></div>
+            </div>
+        </div>
+
+        <!-- Assignment 2 -->
+        <div class="assignment">
+            <div class="assignment-header">
+                <div class="assignment-number">2</div>
+                <div class="assignment-title">Count Ratings Equal to 5</div>
+            </div>
+            <div class="code-preview">
+                Array: <code>[5, 2, 3, 5, 6, 2]</code>
+            </div>
+            <div class="output-section">
+                <div class="output-label">Output:</div>
+                <div class="output-content" id="output2"></div>
+            </div>
+        </div>
+
+        <!-- Assignment 3 -->
+        <div class="assignment">
+            <div class="assignment-header">
+                <div class="assignment-number">3</div>
+                <div class="assignment-title">Temperature Check (Normal / Fever)</div>
+            </div>
+            <div class="code-preview">
+                Array: <code>[98.4, 101.1, 99.0, 102.5, 100.1]</code>
+            </div>
+            <div class="output-section">
+                <div class="output-label">Output:</div>
+                <div class="output-content" id="output3"></div>
+            </div>
+        </div>
+
+        <footer>
+            JavaScript Assignment | Array Operations
+        </footer>
+    </div>
+
+    <script>
+        // 1) Count how many even numbers are in an array
+        // Assignment 1
+
+        const evenNumber = [1, 2, 6, 8, 10, 11, 20, 21];
+
+        let evenCount = 0;
+
+        // loop through array and count only even numbers
+        for (let i = 0; i < evenNumber.length; i++) {
+
+            if (evenNumber[i] % 2 === 0) {
+                evenCount++;
+            }
+
+        }
+
+        document.getElementById('output1').innerHTML = "Total Even Numbers: " + evenCount;
 
 
-    <script src="./main.js"></script>
+        // ----------------------------------------------------------------------
+        // 2) Count how many ratings are equal to 5
+        // Assignment 2
+
+        const ratings = [5, 2, 3, 5, 6, 2];
+
+        let ratingCount = 0;
+
+        // loop to find 5-star ratings
+        for (let i = 0; i < ratings.length; i++) {
+            if (ratings[i] === 5) {
+                ratingCount++;
+            }
+        }
+
+        document.getElementById('output2').innerHTML = `There are ${ratingCount} ratings that are equal to 5.`;
+
+
+        // ----------------------------------------------------------------------
+        // 3) Check temperature and display Normal / Fever
+        // Assignment 3
+
+        const temperature = [98.4, 101.1, 99.0, 102.5, 100.1];
+
+        let tempOutput = '';
+
+        // loop through temperatures
+        for (let i = 0; i < temperature.length; i++) {
+
+            if (temperature[i] <= 100) {
+                tempOutput += "Normal<br>";
+            } else {
+                tempOutput += "Fever<br>";
+            }
+
+        }
+
+        document.getElementById('output3').innerHTML = tempOutput;
+    </script>
 </body>
-
 </html>
